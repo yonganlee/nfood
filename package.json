@@ -1,0 +1,17 @@
+{
+  "name": "jayeontteurak-fullstack",
+  "version": "1.0.0",
+  "description": "제주 연동 한식·쌈밥 전문점 자연뜨락 공식 풀스택 홈페이지 및 관리자 시스템",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test:security": "node src/security/verify-stage1.js"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0"
+  }
+}

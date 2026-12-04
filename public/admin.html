@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>자연뜨락 | 사장님 관리자 대시보드</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <!-- 로그인 화면 -->
+  <section class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="login-brand">
+        <span>🌿</span>
+        <h1>자연뜨락 관리자</h1>
+        <p>예약·메뉴·후기·매장 정보를 안전하게 관리합니다.</p>
+      </div>
+
+      <form id="loginForm" class="admin-form" novalidate>
+        <div class="form-group">
+          <label for="loginUsername">관리자 아이디</label>
+          <input type="text" id="loginUsername" name="username" autocomplete="username" placeholder="admin" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">비밀번호</label>
+          <input type="password" id="loginPassword" name="password" autocomplete="current-password" placeholder="비밀번호 입력" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">보안 로그인</button>
+      </form>
+
+      <div class="login-security-note">
+        🔒 세션 쿠키는 <code>HttpOnly · SameSite=Strict</code>로 보호되며, 모든 고객 개인정보는 <code>AES-256-GCM</code>으로 암호화 저장됩니다.
+      </div>
+
+      <div class="login-footer">
+        <a href="/">← 자연뜨락 홈페이지로 돌아가기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 관리자 대시보드 메인 -->
+  <div class="dashboard-shell hidden" id="dashboardShell">
+    <header class="admin-header">
+      <div class="admin-container admin-header-inner">
+        <div class="admin-brand">
+          <span>🌿</span>
+          <div>
+            <strong>자연뜨락 관리자 대시보드</strong>
+            <small id="adminWelcome">관리자님 환영합니다</small>
+          </div>
+        </div>
+        <div class="admin-header-actions">
+          <a href="/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">홈페이지 보기 ↗</a>
+          <button type="button" class="btn btn-danger" id="logoutBtn">로그아웃</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-container admin-main">
+      <!-- 요약 통계 카드 -->
+      <section class="stats-grid" aria-label="매장 현황 요약">
+        <div class="stat-card">
+          <span>전체 예약</span>
+          <strong id="statTotalRes">0</strong>
+        </div>
+        <div class="stat-card highlight">
+          <span>확인 대기 예약</span>
+          <strong id="statPendingRes">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>등록된 메뉴</span>
+          <strong id="statTotalMenus">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>방문자 후기 / 평점</span>
+          <strong id="statReviews">0 / 0.0★</strong>
+        </div>
+      </section>
+
+      <!-- 관리 메뉴 탭 -->
+      <nav class="admin-tabs" role="tablist">
+        <button type="button" class="admin-tab active" data-panel="reservations">예약 관리</button>
+        <button type="button" class="admin-tab" data-panel="menus">오늘의 메뉴 관리</button>
+        <button type="button" class="admin-tab" data-panel="reviews">방문자 후기 관리</button>
+        <button type="button" class="admin-tab" data-panel="store">매장 정보 · 보안</button>
+      </nav>
+
+      <!-- 패널 1: 예약 관리 -->
+      <section class="panel active" id="panel-reservations">
+        <div class="panel-header">
+          <div>
+            <h2>온라인 예약 관리 (암호화 복호화 조회)</h2>
+            <p>인증된 사장님 화면에서만 고객 성함과 연락처가 복호화되어 안전하게 표시됩니다.</p>
+          </div>
+          <div class="panel-controls">
+            <select id="resStatusFilter" aria-label="예약 상태 필터">
+              <option value="">전체 상태</option>
+              <option value="pending">예약 접수</option>
+              <option value="confirmed">예약 확정</option>
+              <option value="completed">방문 완료</option>
+              <option value="cancelled">예약 취소</option>
+            </select>
+            <button type="button" class="btn btn-outline" id="refreshResBtn">새로고침</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>예약번호</th>
+                <th>방문 일시</th>
+                <th>인원</th>
+                <th>예약자 (복호화)</th>
+                <th>연락처 (복호화)</th>
+                <th>요청사항</th>
+                <th>상태 변경</th>
+              </tr>
+            </thead>
+            <tbody id="reservationsTbody">
+              <!-- JS 렌더링 -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 패널 2: 메뉴 관리 -->
+      <section class="panel" id="panel-menus">
+        <div class="panel-header">
+          <div>
+            <h2>오늘의 상차림 &amp; 메뉴 관리</h2>
+            <p>매일 달라지는 한식 뷔페 반찬이나 메뉴를 추가하고 품절 여부를 실시간으로 변경하세요.</p>
+          </div>
+        </div>
+
+        <form id="addMenuForm" class="card-box form-grid-3">
+          <h3>새 메뉴 / 오늘의 반찬 추가</h3>
+          <div class="form-group">
+            <label for="menuCategory">카테고리</label>
+            <select id="menuCategory" required>
+              <option value="대표 정식">대표 정식</option>
+              <option value="계절 반찬">계절 반찬</option>
+              <option value="셀프바">셀프바</option>
+              <option value="음료·주류">음료·주류</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="menuName">메뉴명 *</label>
+            <input type="text" id="menuName" placeholder="예: 제철 봄동 겉절이" maxlength="60" required />
+          </div>
+          <div class="form-group">
+            <label for="menuPriceLabel">가격 표기</label>
+            <input type="text" id="menuPriceLabel" placeholder="예: 10,000원 또는 뷔페 포함" maxlength="30" />
+          </div>
+          <div class="form-group">
+            <label for="menuPrice">숫자 가격 (원)</label>
+            <input type="number" id="menuPrice" min="0" value="0" />
+          </div>
+          <div class="form-group">
+            <label for="menuImage">대표 이미지</label>
+            <select id="menuImage">
+              <option value="/images/buffet-banchan.jpg">계절 반찬 &amp; 쌈 채소</option>
+              <option value="/images/hero-ssambap.jpg">자연뜨락 한식 쌈밥 정식</option>
+              <option value="/images/pork-bulgogi.jpg">매콤달콤 돼지불고기</option>
+              <option value="/images/gangdoenjang.jpg">구수한 수제 강된장</option>
+              <option value="/images/interior-dining.jpg">매장 &amp; 셀프바 공간</option>
+            </select>
+          </div>
+          <div class="form-group checkbox-group">
+            <label>
+              <input type="checkbox" id="menuSignature" />
+              대표 추천 메뉴 배지 표시
+            </label>
+          </div>
+          <div class="form-group full-3">
+            <label for="menuDesc">메뉴 설명</label>
+            <input type="text" id="menuDesc" placeholder="재료와 특징을 간단히 입력해 주세요." maxlength="300" />
+          </div>
+          <div class="form-group full-3 align-right">
+            <button type="submit" class="btn btn-primary">메뉴 등록하기</button>
+          </div>
+        </form>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>카테고리</th>
+                <th>메뉴명</th>
+                <th>가격 표기</th>
+                <th>상태</th>
+                <th>관리</th>
+              </tr>
+            </thead>
+            <tbody id="menusTbody">
+              <!-- JS 렌더링 -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 패널 3: 방문자 후기 관리 -->
+      <section class="panel" id="panel-reviews">
+        <div class="panel-header">
+          <div>
+            <h2>방문자 후기 관리</h2>
+            <p>부적절한 후기를 숨기거나 삭제할 수 있으며, 관리자 화면에서는 작성자 실명을 확인할 수 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>작성일</th>
+                <th>작성자 (실명 / 공개)</th>
+                <th>별점</th>
+                <th>후기 내용</th>
+                <th>공개 상태</th>
+                <th>관리</th>
+              </tr>
+            </thead>
+            <tbody id="reviewsTbody">
+              <!-- JS 렌더링 -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 패널 4: 매장 정보 & 보안 설정 -->
+      <section class="panel" id="panel-store">
+        <div class="panel-header">
+          <div>
+            <h2>매장 정보 실시간 수정</h2>
+            <p>전화번호, 영업시간, 정기 휴무일, 공지사항을 저장하면 홈페이지에 즉시 반영됩니다.</p>
+          </div>
+        </div>
+
+        <form id="storeInfoForm" class="card-box form-grid-2">
+          <div class="form-group">
+            <label for="stName">상호명</label>
+            <input type="text" id="stName" maxlength="50" required />
+          </div>
+          <div class="form-group">
+            <label for="stPhone">전화번호</label>
+            <input type="text" id="stPhone" maxlength="50" placeholder="예: 064-000-0000" required />
+          </div>
+          <div class="form-group full-2">
+            <label for="stSubtitle">히어로 한 줄 소개</label>
+            <input type="text" id="stSubtitle" maxlength="120" required />
+          </div>
+          <div class="form-group full-2">
+            <label for="stDescription">매장 상세 소개</label>
+            <textarea id="stDescription" rows="3" maxlength="600" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="stAddress">도로명 주소</label>
+            <input type="text" id="stAddress" maxlength="150" required />
+          </div>
+          <div class="form-group">
+            <label for="stAddressDetail">위치 상세 안내</label>
+            <input type="text" id="stAddressDetail" maxlength="150" />
+          </div>
+          <div class="form-group">
+            <label for="stHours">영업시간</label>
+            <input type="text" id="stHours" maxlength="120" required />
+          </div>
+          <div class="form-group">
+            <label for="stClosed">정기 휴무일</label>
+            <input type="text" id="stClosed" maxlength="120" required />
+          </div>
+          <div class="form-group full-2">
+            <label for="stNaverUrl">네이버 플레이스 URL</label>
+            <input type="url" id="stNaverUrl" maxlength="200" required />
+          </div>
+          <div class="form-group full-2">
+            <label for="stNotice">상단 공지사항 배너</label>
+            <textarea id="stNotice" rows="2" maxlength="400"></textarea>
+          </div>
+          <div class="form-group full-2">
+            <label for="stAmenities">편의시설 목록 (한 줄에 하나씩 입력)</label>
+            <textarea id="stAmenities" rows="4"></textarea>
+          </div>
+          <div class="form-group full-2 align-right">
+            <button type="submit" class="btn btn-primary">매장 정보 저장 및 즉시 반영</button>
+          </div>
+        </form>
+
+        <form id="passwordForm" class="card-box form-grid-2">
+          <h3 class="full-2">🔒 관리자 비밀번호 변경</h3>
+          <div class="form-group">
+            <label for="curPw">현재 비밀번호</label>
+            <input type="password" id="curPw" required />
+          </div>
+          <div class="form-group">
+            <label for="newPw">새 비밀번호 (8자 이상 권장)</label>
+            <input type="password" id="newPw" minlength="8" maxlength="64" required />
+          </div>
+          <div class="form-group full-2 align-right">
+            <button type="submit" class="btn btn-outline">비밀번호 안전하게 변경</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast-container" id="adminToastContainer" aria-live="polite"></div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

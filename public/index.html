@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="제주특별자치도 제주시 연동 한식·쌈밥 전문점 자연뜨락. 매일 손질한 신선한 쌈 채소, 구수한 수제 강된장, 푸짐한 한식 뷔페와 온라인 예약 안내." />
+  <title>자연뜨락 | 제주 연동 한식·쌈밥 전문점</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- 상단 고정 내비게이션 -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-logo" aria-label="자연뜨락 홈으로 이동">
+        <span class="brand-mark" aria-hidden="true">🌿</span>
+        <span class="brand-text">
+          <strong id="headerStoreName">자연뜨락</strong>
+          <small>JEJU YEONDONG</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="주요 메뉴">
+        <a href="#story">자연뜨락 이야기</a>
+        <a href="#menu">오늘의 상차림</a>
+        <a href="#reservation">온라인 예약</a>
+        <a href="#reviews">방문자 후기</a>
+        <a href="#location">오시는 길</a>
+        <a href="#reservation" class="nav-cta">예약하기</a>
+      </nav>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 히어로 섹션 -->
+    <section class="hero" id="hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img src="/images/hero-ssambap.jpg" alt="" class="hero-bg-img" />
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          <span>제주 제주시 연동 · 현지 도민 추천 한식·쌈밥</span>
+        </div>
+
+        <h1 class="hero-title" id="heroTitle">
+          제주의 자연과 정성을 담은<br />
+          따뜻한 한 상, <span>자연뜨락</span>
+        </h1>
+
+        <p class="hero-subtitle" id="heroSubtitle">
+          매일 아침 정성껏 손질한 싱싱한 쌈 채소, 구수한 수제 강된장,
+          손맛 가득한 집밥 반찬을 부담 없는 가격에 든든하게 즐겨보세요.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#reservation" class="btn btn-primary">온라인 예약하기</a>
+          <a href="#menu" class="btn btn-outline-light">오늘의 상차림 보기</a>
+          <a href="https://naver.me/FMctXsnn" id="heroNaverLink" target="_blank" rel="noopener noreferrer" class="btn btn-naver">
+            네이버 플레이스 보기 ↗
+          </a>
+        </div>
+
+        <div class="hero-highlights">
+          <div class="highlight-card">
+            <span class="highlight-label">정직한 한식 뷔페</span>
+            <strong>1인 10,000원</strong>
+            <p>부담 없는 가격의 든든한 집밥 한 끼</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-label">신선 쌈 채소 &amp; 강된장</span>
+            <strong>매일 아침 손질</strong>
+            <p>아삭한 쌈 채소와 밥도둑 수제 강된장</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-label">풍성한 셀프바</span>
+            <strong>즉석 셀프 라면</strong>
+            <p>제철 나물 반찬과 따끈한 셀프 라면 코너</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 매장 공지 배너 -->
+    <div class="notice-strip" id="noticeStrip">
+      <div class="container notice-inner">
+        <span class="notice-tag">매장 안내</span>
+        <p id="storeNotice">매일 신선한 쌈 채소와 제철 반찬을 정성껏 준비합니다.</p>
+      </div>
+    </div>
+
+    <!-- 자연뜨락 이야기 섹션 -->
+    <section class="section story-section" id="story">
+      <div class="container">
+        <div class="story-grid">
+          <div class="story-media">
+            <div class="story-photo-wrap">
+              <img src="/images/interior-dining.jpg" alt="자연뜨락의 아늑하고 깔끔한 한식당 내부 공간" class="story-photo" loading="lazy" />
+            </div>
+            <div class="story-floating-card">
+              <span class="floating-kicker">JEJU LOCAL FAVORITE</span>
+              <strong>연동에서 만나는<br />정갈한 집밥의 품격</strong>
+            </div>
+          </div>
+
+          <div class="story-body">
+            <span class="section-eyebrow">OUR STORY</span>
+            <h2 class="section-title">정성으로 차려내는<br />매일의 건강한 한 끼</h2>
+            <p class="story-desc" id="storeDescription">
+              제주 제주시 연동에서 현지 도민과 여행객 모두에게 사랑받는 정갈한 한식 뷔페·쌈밥 전문점입니다.
+            </p>
+
+            <div class="value-list">
+              <article class="value-item">
+                <div class="value-num">01</div>
+                <div>
+                  <h3>아삭하고 신선한 제철 쌈 채소</h3>
+                  <p>매일 아침 깨끗하게 손질한 상추, 깻잎 등 다양한 쌈 채소를 넉넉하게 준비해 드립니다.</p>
+                </div>
+              </article>
+              <article class="value-item">
+                <div class="value-num">02</div>
+                <div>
+                  <h3>깊은 손맛의 돼지불고기와 수제 강된장</h3>
+                  <p>흑미밥에 자작한 강된장과 매콤달콤한 돼지불고기를 곁들이면 누구든 반하는 집밥의 맛입니다.</p>
+                </div>
+              </article>
+              <article class="value-item">
+                <div class="value-num">03</div>
+                <div>
+                  <h3>남녀노소 모두가 만족하는 한식 뷔페</h3>
+                  <p>제철 나물 반찬부터 샐러드, 인기 반찬, 즉석 셀프 라면까지 푸짐하게 즐기실 수 있습니다.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 오늘의 상차림 및 메뉴 섹션 -->
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-eyebrow">TODAY'S TABLE</span>
+          <h2 class="section-title">오늘의 상차림 &amp; 메뉴</h2>
+          <p class="section-lead">계절에 따라 매일 신선하게 준비되는 자연뜨락의 대표 메뉴와 상차림을 소개합니다.</p>
+        </div>
+
+        <div class="menu-filters" id="menuFilters" role="tablist" aria-label="메뉴 카테고리">
+          <!-- JS에서 동적으로 렌더링 -->
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+          <!-- JS에서 DB 메뉴 데이터 렌더링 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 온라인 예약 & 예약 조회 섹션 -->
+    <section class="section reservation-section" id="reservation">
+      <div class="container">
+        <div class="reservation-layout">
+          <div class="reservation-intro">
+            <span class="section-eyebrow">RESERVATION</span>
+            <h2 class="section-title">편안한 식사를 위한<br />온라인 예약</h2>
+            <p class="section-lead">
+              가족 모임, 직장 점심 회식, 제주 여행 단체 식사까지 미리 예약하시면
+              정성껏 자리를 준비해 두겠습니다.
+            </p>
+
+            <div class="security-badge-box">
+              <div class="security-icon" aria-hidden="true">🔒</div>
+              <div>
+                <strong>개인정보 강력 암호화 보호</strong>
+                <p>입력하신 성함·연락처·요청사항은 서버 저장 전 <code>AES-256-GCM</code>으로 암호화되며, 비밀번호는 복원 불가능한 <code>scrypt</code> 해시로 안전하게 보호됩니다.</p>
+              </div>
+            </div>
+
+            <div class="reserve-guide-list">
+              <div class="guide-row">
+                <span>운영 시간</span>
+                <strong id="reserveHours">매일 11:00 ~ 20:00</strong>
+              </div>
+              <div class="guide-row">
+                <span>예약 인원</span>
+                <strong>1명 ~ 최대 50명 단체 가능</strong>
+              </div>
+              <div class="guide-row">
+                <span>예약 확인</span>
+                <strong>발급된 예약번호 + 비밀번호로 즉시 조회·취소</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="reservation-card">
+            <div class="tab-buttons" role="tablist">
+              <button type="button" class="tab-btn active" data-tab="create" role="tab" aria-selected="true">예약 신청하기</button>
+              <button type="button" class="tab-btn" data-tab="lookup" role="tab" aria-selected="false">내 예약 조회 / 취소</button>
+            </div>
+
+            <!-- 예약 신청 탭 -->
+            <div class="tab-panel active" id="tabCreate">
+              <form id="reservationForm" class="form-grid" novalidate>
+                <div class="form-group">
+                  <label for="resName">예약자 성함 *</label>
+                  <input type="text" id="resName" name="guestName" placeholder="예: 홍길동" maxlength="30" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="resPhone">연락처 *</label>
+                  <input type="tel" id="resPhone" name="phone" placeholder="예: 010-1234-5678" maxlength="20" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="resDate">방문 날짜 *</label>
+                  <input type="date" id="resDate" name="visitDate" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="resTime">방문 시간 *</label>
+                  <select id="resTime" name="visitTime" required>
+                    <option value="11:00">11:00 (오전 오픈)</option>
+                    <option value="11:30">11:30</option>
+                    <option value="12:00" selected>12:00 (점심)</option>
+                    <option value="12:30">12:30</option>
+                    <option value="13:00">13:00</option>
+                    <option value="13:30">13:30</option>
+                    <option value="14:00">14:00</option>
+                    <option value="17:00">17:00 (저녁)</option>
+                    <option value="17:30">17:30</option>
+                    <option value="18:00">18:00</option>
+                    <option value="18:30">18:30</option>
+                    <option value="19:00">19:00</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="resParty">방문 인원 *</label>
+                  <input type="number" id="resParty" name="partySize" min="1" max="50" value="2" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="resPassword">예약 조회 비밀번호 (4자 이상) *</label>
+                  <input type="password" id="resPassword" name="password" placeholder="예약 확인·취소 시 사용" minlength="4" maxlength="32" required />
+                </div>
+
+                <div class="form-group full">
+                  <label for="resMemo">요청사항 (선택)</label>
+                  <textarea id="resMemo" name="memo" rows="3" maxlength="300" placeholder="유아용 의자, 단체석 요청 등 편하게 남겨주세요."></textarea>
+                </div>
+
+                <div class="form-group full">
+                  <button type="submit" class="btn btn-primary btn-full" id="resSubmitBtn">
+                    안전하게 예약 접수하기
+                  </button>
+                </div>
+              </form>
+
+              <!-- 예약 완료 결과 박스 -->
+              <div class="result-box hidden" id="reservationSuccessBox">
+                <div class="result-badge">예약 접수 완료</div>
+                <h3>예약이 정상적으로 접수되었습니다!</h3>
+                <p>아래 예약번호를 꼭 기억하거나 복사해 두세요.</p>
+                <div class="code-display">
+                  <strong id="issuedCode">JT-00000000-0000</strong>
+                  <button type="button" class="btn-small" id="copyCodeBtn">번호 복사</button>
+                </div>
+                <p class="result-meta" id="issuedMeta"></p>
+              </div>
+            </div>
+
+            <!-- 예약 조회 / 취소 탭 -->
+            <div class="tab-panel" id="tabLookup">
+              <form id="lookupForm" class="form-grid" novalidate>
+                <div class="form-group full">
+                  <label for="lookupCode">예약번호 *</label>
+                  <input type="text" id="lookupCode" name="reservationCode" placeholder="예: JT-20261201-A3F9" maxlength="30" required />
+                </div>
+                <div class="form-group full">
+                  <label for="lookupPassword">예약 시 설정한 비밀번호 *</label>
+                  <input type="password" id="lookupPassword" name="password" placeholder="비밀번호 입력" maxlength="32" required />
+                </div>
+                <div class="form-group full">
+                  <button type="submit" class="btn btn-primary btn-full">내 예약 조회하기</button>
+                </div>
+              </form>
+
+              <div class="lookup-result hidden" id="lookupResultBox">
+                <div class="lookup-header">
+                  <strong id="foundCode"></strong>
+                  <span class="status-pill" id="foundStatus"></span>
+                </div>
+                <dl class="lookup-details">
+                  <div><dt>예약자</dt><dd id="foundName"></dd></div>
+                  <div><dt>연락처</dt><dd id="foundPhone"></dd></div>
+                  <div><dt>방문 일시</dt><dd id="foundDateTime"></dd></div>
+                  <div><dt>방문 인원</dt><dd id="foundParty"></dd></div>
+                  <div><dt>요청사항</dt><dd id="foundMemo"></dd></div>
+                </dl>
+                <button type="button" class="btn btn-danger-outline btn-full hidden" id="cancelReservationBtn">
+                  이 예약 취소하기
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 방문자 후기 섹션 -->
+    <section class="section reviews-section" id="reviews">
+      <div class="container">
+        <div class="reviews-top">
+          <div>
+            <span class="section-eyebrow">GUEST REVIEWS</span>
+            <h2 class="section-title">다녀가신 분들의 따뜻한 이야기</h2>
+          </div>
+
+          <div class="rating-summary">
+            <div class="rating-score" id="avgRatingScore">5.0</div>
+            <div>
+              <div class="stars-display" id="avgStarsDisplay" aria-hidden="true">★★★★★</div>
+              <p class="rating-count">총 <strong id="totalReviewCount">0</strong>개의 방문 후기</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reviews-grid" id="reviewsGrid">
+          <!-- JS에서 동적 렌더링 -->
+        </div>
+
+        <!-- 후기 작성 카드 -->
+        <div class="review-form-card">
+          <div class="review-form-head">
+            <h3>자연뜨락 방문 후기를 남겨주세요</h3>
+            <p>성함은 DB에 암호화되어 저장되며, 화면에는 마스킹(예: 홍*동)으로 안전하게 표시됩니다.</p>
+          </div>
+          <form id="reviewForm" class="review-form" novalidate>
+            <div class="review-form-row">
+              <div class="form-group">
+                <label for="revAuthor">작성자 성함 *</label>
+                <input type="text" id="revAuthor" name="authorName" placeholder="예: 김자연" maxlength="20" required />
+              </div>
+
+              <div class="form-group">
+                <label>만족도 별점 *</label>
+                <div class="star-picker" id="starPicker" role="radiogroup" aria-label="별점 선택">
+                  <button type="button" class="star-btn active" data-value="1" aria-label="1점">★</button>
+                  <button type="button" class="star-btn active" data-value="2" aria-label="2점">★</button>
+                  <button type="button" class="star-btn active" data-value="3" aria-label="3점">★</button>
+                  <button type="button" class="star-btn active" data-value="4" aria-label="4점">★</button>
+                  <button type="button" class="star-btn active" data-value="5" aria-label="5점">★</button>
+                </div>
+                <input type="hidden" id="revRating" name="rating" value="5" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="revContent">후기 내용 *</label>
+              <textarea id="revContent" name="content" rows="3" maxlength="500" placeholder="신선한 쌈 채소, 반찬, 분위기 등 자연뜨락에서의 경험을 들려주세요." required></textarea>
+            </div>
+
+            <div class="review-form-actions">
+              <button type="submit" class="btn btn-primary">후기 등록하기</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 오시는 길 & 매장 안내 섹션 -->
+    <section class="section location-section" id="location">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">LOCATION &amp; INFO</span>
+          <h2 class="section-title">오시는 길 &amp; 매장 안내</h2>
+        </div>
+
+        <div class="location-grid">
+          <div class="info-card">
+            <div class="info-list">
+              <div class="info-item">
+                <span class="info-label">매장 주소</span>
+                <div class="info-value-row">
+                  <strong id="infoAddress">제주특별자치도 제주시 연화로2길 16-1</strong>
+                  <button type="button" class="btn-small" id="copyAddressBtn">주소 복사</button>
+                </div>
+                <small id="infoAddressDetail">제주 연동(신제주) 중심가 인근</small>
+              </div>
+
+              <div class="info-item">
+                <span class="info-label">영업시간</span>
+                <strong id="infoHours">매일 11:00 ~ 20:00</strong>
+              </div>
+
+              <div class="info-item">
+                <span class="info-label">정기 휴무</span>
+                <strong id="infoClosed">매장 사정에 따라 변동 (방문 전 확인 권장)</strong>
+              </div>
+
+              <div class="info-item">
+                <span class="info-label">전화 문의</span>
+                <strong id="infoPhone">매장 문의 (네이버 플레이스 확인)</strong>
+              </div>
+            </div>
+
+            <div class="amenities-wrap">
+              <span class="info-label">편의시설 및 특징</span>
+              <div class="amenities-list" id="amenitiesList">
+                <!-- JS에서 동적 렌더링 -->
+              </div>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <div class="map-visual">
+              <div class="map-pin-glow" aria-hidden="true"></div>
+              <div class="map-pin-badge">
+                <span class="pin-icon" aria-hidden="true">📍</span>
+                <div>
+                  <strong id="mapStoreName">자연뜨락</strong>
+                  <p id="mapStoreAddr">제주특별자치도 제주시 연화로2길 16-1</p>
+                </div>
+              </div>
+              <p class="map-helper">
+                실시간 길찾기, 주차 안내, 최신 방문자 사진과 리뷰는<br />
+                네이버 플레이스에서 바로 확인하실 수 있습니다.
+              </p>
+              <div class="map-actions">
+                <a href="https://naver.me/FMctXsnn" id="mapNaverLink" target="_blank" rel="noopener noreferrer" class="btn btn-naver">
+                  네이버 플레이스 길찾기 ↗
+                </a>
+                <a href="#reservation" class="btn btn-outline-dark">
+                  온라인 예약하기
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong id="footerStoreName">자연뜨락</strong>
+        <p id="footerAddress">제주특별자치도 제주시 연화로2길 16-1 (연동)</p>
+        <p class="footer-security">본 사이트는 예약 고객의 개인정보를 AES-256-GCM 암호화 및 scrypt 해싱으로 안전하게 보호합니다.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://naver.me/FMctXsnn" id="footerNaverLink" target="_blank" rel="noopener noreferrer">네이버 플레이스</a>
+        <a href="#reservation">온라인 예약</a>
+        <a href="/admin.html" class="admin-link">사장님 관리자 페이지</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <small>&copy; 2026 자연뜨락. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <!-- 토스트 알림 -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

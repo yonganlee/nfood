@@ -1,0 +1,14 @@
+# 의존성
+node_modules/
+
+# 보안 환경변수 (절대 Git에 커밋하지 마세요)
+.env
+
+# SQLite 데이터베이스 및 임시 파일
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.db-journal
+
+# 로그
+*.log
